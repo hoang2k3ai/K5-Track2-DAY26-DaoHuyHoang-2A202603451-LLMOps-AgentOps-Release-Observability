@@ -46,10 +46,9 @@
 
 ## Còn thiếu
 
-1. ~~Chụp ảnh UI Langfuse~~ — **đã thay bằng public link**: tất cả trace trọng tâm đã bật public,
-   mở không cần đăng nhập (xem `LANGFUSE_LINKS.md`). Ảnh chụp chỉ là tùy chọn.
-2. Push bằng tài khoản `hoang2k3ai`, mở PR thêm `v2.yaml` (check xanh) và PR thêm `v3-hotfix.yaml` (check đỏ),
-   chụp ảnh GitHub Actions.
+1. **Ảnh chụp màn hình PR**: mở PR #1 (check xanh) và PR #2 (check đỏ) theo `PR_CHECKS.md`, chụp tab Checks
+   và lưu `submission/evidence/cp4-pr-green.png`, `cp5-pr-red.png`.
+2. Nộp link repo trên LMS.
 
 ## Lưu ý OpenCode
 
