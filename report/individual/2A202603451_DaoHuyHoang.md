@@ -119,7 +119,8 @@ chỉ trả JSON. Mục tiêu trực tiếp: sửa `escalate` 60% và `priority`
 - Release `promoted`: `rel-8965749947` (08:03:39 UTC) → `PASS` → `promoted`, production v2
   (`submission/evidence/cp4-release-promoted.log`).
 - PR có check `eval-gate` xanh: **PR #1** https://github.com/hoang2k3ai/K5-Track2-DAY26-DaoHuyHoang-2A202603451-LLMOps-AgentOps-Release-Observability/pull/1
-  (`day26/v2` → `main`, check `gate` = **success**). Log release v1 → v2 PASS là `cp4-release-promoted.log`;
+  (`day26/v2` → `main`, check `gate` = **success**; ảnh `github-actions-eval-gate.png`,
+  `github-pr-list-checks.png`). Log release v1 → v2 PASS là `cp4-release-promoted.log`;
   bản đỏ của v3 là `cp5-ci-red.log`.
 - So sánh cùng ticket `T001`: v1 trả `escalate:true` (sai) tại trace `8f5ef26c9c9b3d0de2a206da855dd1b3`;
   v2 trả `escalate:false` (đúng) tại trace `b4fcc03bc5574e090483a18049208632` (version `cand-b71bee6b`).
@@ -171,7 +172,8 @@ không có eval; giữ `score_drop` và `tool_error_rate` là check bắt buộc
 `tool_error_rate`; review bắt buộc cho mọi thay đổi bundle sau giờ làm việc.
 
 - PR check đỏ: **PR #2** https://github.com/hoang2k3ai/K5-Track2-DAY26-DaoHuyHoang-2A202603451-LLMOps-AgentOps-Release-Observability/pull/2
-  (`day26/v3-hotfix` → `day26/v2`, check `gate` = **failure**).
+  (`day26/v3-hotfix` → `day26/v2`, check `gate` = **failure**; ảnh `github-actions-eval-gate.png`,
+  `github-pr-list-checks.png`).
 
 ## 7. Bonus
 
@@ -213,17 +215,18 @@ PSI < 0.1 ổn định, 0.1–0.2 theo dõi, > 0.2 drift — nhưng chỉ page k
 - Console Windows mặc định cp1252 gây `UnicodeEncodeError` khi in tiếng Việt; xử lý bằng
   `PYTHONIOENCODING=utf-8` khi chạy lệnh.
 - **Đã push GitHub**: `main` có đầy đủ code/report/audit; PR #1 (v2) check xanh, PR #2 (v3-hotfix) check đỏ.
-  Tài khoản dùng: `hoang2k3ai`; xem `submission/evidence/PR_CHECKS.md`.
-- Còn ảnh chụp màn hình PR (link check đã có) và nộp link repo trên LMS.
+  Tài khoản dùng: `hoang2k3ai`; xem `submission/evidence/PR_CHECKS.md`,
+  `github-actions-eval-gate.png`, `github-pr-list-checks.png`.
+- Còn nộp link repo trên LMS (repo đã public).
 
 ## 9. Tự đánh giá
 
 - C1: 10/10 — code TODO 2–7 + adapter OpenCode, 4 trace public (tool span, tag/metadata, pipeline, score).
 - C2: 14/15 — digest + test + registry + report v1 + field yếu + 2 trace public; thiếu ảnh lọc version (tùy chọn).
 - C3: 21/25 — test pass, có log INCONCLUSIVE và FAIL, giải thích đúng.
-- C4: 19/20 — v2 PASS, số liệu trước/sau, đánh đổi, audit paused + promoted, trace v1/v2 public, PR #1 check xanh; thiếu ảnh chụp PR.
-- C5: 19/20 — blocked/override/rollback đúng, nguyên nhân gốc có diff + check + trace public, PR #2 check đỏ; thiếu ảnh chụp PR.
-- C6: 9/10 — repo đã push, report đúng tên; còn nộp link LMS và ảnh chụp PR.
+- C4: 20/20 — v2 PASS, số liệu trước/sau, đánh đổi, audit paused + promoted, trace v1/v2 public, PR #1 check xanh + ảnh.
+- C5: 20/20 — blocked/override/rollback đúng, nguyên nhân gốc có diff + check + trace public, PR #2 check đỏ + ảnh.
+- C6: 9/10 — repo đã push/public, report đúng tên; còn nộp link LMS.
 - Bonus: B1 5/5 (code + 4 test riêng), B2 4–5/5 (PSI + log + diễn giải).
 - Điều học được nhiều nhất: release unit phải là **config bundle có digest**; gate phải phân biệt
   “không đạt” với “chưa đủ bằng chứng”; và rollback bằng dời nhãn nhanh hơn rollback code rất nhiều.
