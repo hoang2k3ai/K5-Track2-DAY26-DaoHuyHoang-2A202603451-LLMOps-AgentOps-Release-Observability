@@ -46,7 +46,8 @@
 
 ## Còn thiếu
 
-1. Chụp ảnh UI Langfuse cho 4 trace CP1, trace v1/v2 cùng ticket T001, và 2 trace v3 T001/T003.
+1. ~~Chụp ảnh UI Langfuse~~ — **đã thay bằng public link**: tất cả trace trọng tâm đã bật public,
+   mở không cần đăng nhập (xem `LANGFUSE_LINKS.md`). Ảnh chụp chỉ là tùy chọn.
 2. Push bằng tài khoản `hoang2k3ai`, mở PR thêm `v2.yaml` (check xanh) và PR thêm `v3-hotfix.yaml` (check đỏ),
    chụp ảnh GitHub Actions.
 

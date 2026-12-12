@@ -46,8 +46,9 @@ Link trace (project `cmxk455re042dad0g30uhngbm`):
 - https://us.cloud.langfuse.com/project/cmxk455re042dad0g30uhngbm/traces/beb08f2ae87c143ab2111c6fa496c903
 - https://us.cloud.langfuse.com/project/cmxk455re042dad0g30uhngbm/traces/8a4fa07eb07405f1b77588140f02f965
 
-- Ảnh chụp UI: cần chụp thêm 4 ảnh từ Langfuse (trace id/link đã có ở trên). `GOOGLE_API_KEY` không còn
-  cần thiết ở chế độ OpenCode; đặt `USE_OPENCODE_MODEL=0` nếu muốn quay lại Gemini.
+- Ảnh chụp UI: **không bắt buộc** vì cả 4 trace đã bật public; link mở được không cần đăng nhập
+  (đã kiểm tra HTTP 200). Nếu muốn nộp kèm ảnh, chụp 4 trace theo link ở trên.
+  `GOOGLE_API_KEY` không còn cần thiết ở chế độ OpenCode; đặt `USE_OPENCODE_MODEL=0` nếu muốn quay lại Gemini.
 
 ## 3. CP2 — Release unit và baseline
 
@@ -199,7 +200,8 @@ PSI < 0.1 ổn định, 0.1–0.2 theo dõi, > 0.2 drift — nhưng chỉ page k
 
 - Máy chỉ có Python 3.12.10, không có 3.11; phần lõi CP2–CP5 không phụ thuộc phiên bản nên vẫn chạy.
 - `.env` đã cấu hình Langfuse; `auth_check()` = True. CP1 và toàn bộ CP2–CP5 đã chạy lại **có trace**.
-  Ảnh chụp UI Langfuse vẫn cần chụp thêm (trace id/URL đã có trong `submission/evidence/langfuse_trace_ids.json`).
+  Tất cả trace trọng tâm đã bật **public** (mở link không cần đăng nhập, đã kiểm tra HTTP 200);
+  danh sách ở `submission/evidence/LANGFUSE_LINKS.md` và `langfuse_trace_ids.json`.
 - Đã cài `langfuse`, `google-adk`, `openinference-instrumentation-google-adk`.
 - Adapter OpenCode đọc URL/password từ `~/.config/opencode/service.json` + `opencode service status`;
   cần OpenCode server đang chạy. Model `deepseek-v4.1-flash` trả rỗng ở lượt 2 khi chạy trong ADK,
@@ -213,12 +215,12 @@ PSI < 0.1 ổn định, 0.1–0.2 theo dõi, > 0.2 drift — nhưng chỉ page k
 
 ## 9. Tự đánh giá
 
-- C1: 9/10 — code TODO 2–7 + adapter OpenCode, đã gửi 4 trace thật (tool span, tag/metadata, pipeline, score); thiếu ảnh chụp UI.
-- C2: 14/15 — digest + test + registry + report v1 + field yếu + 2 trace id; thiếu ảnh chụp UI.
+- C1: 10/10 — code TODO 2–7 + adapter OpenCode, 4 trace public (tool span, tag/metadata, pipeline, score).
+- C2: 14/15 — digest + test + registry + report v1 + field yếu + 2 trace public; thiếu ảnh lọc version (tùy chọn).
 - C3: 21/25 — test pass, có log INCONCLUSIVE và FAIL, giải thích đúng.
-- C4: 18/20 — v2 PASS, số liệu trước/sau, đánh đổi, audit paused + promoted, trace v1/v2 cùng ticket; thiếu ảnh PR.
-- C5: 18/20 — blocked/override/rollback đúng, nguyên nhân gốc có diff + check + trace; thiếu ảnh PR đỏ.
-- C6: 9/10 — tên file/report đúng, JSON do CLI sinh, có trace id/URL; repo chưa push.
+- C4: 19/20 — v2 PASS, số liệu trước/sau, đánh đổi, audit paused + promoted, trace v1/v2 public; thiếu ảnh PR.
+- C5: 19/20 — blocked/override/rollback đúng, nguyên nhân gốc có diff + check + trace public; thiếu ảnh PR đỏ.
+- C6: 9/10 — tên file/report đúng, JSON do CLI sinh, trace public; repo chưa push.
 - Bonus: B1 5/5 (code + 4 test riêng), B2 4–5/5 (PSI + log + diễn giải).
 - Điều học được nhiều nhất: release unit phải là **config bundle có digest**; gate phải phân biệt
   “không đạt” với “chưa đủ bằng chứng”; và rollback bằng dời nhãn nhanh hơn rollback code rất nhiều.

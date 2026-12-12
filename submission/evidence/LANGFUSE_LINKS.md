@@ -2,6 +2,8 @@
 
 Project: `cmxk455re042dad0g30uhngbm` (US region)
 
+**Tất cả trace dưới đây đã bật public** — mở link không cần đăng nhập (đã kiểm tra HTTP 200).
+
 | Mục | Trace ID | Link |
 |---|---|---|
 | CP1 Example 1 — tool span | `08fd7a7b7c1f03b9bd7c833d748e330c` | https://us.cloud.langfuse.com/project/cmxk455re042dad0g30uhngbm/traces/08fd7a7b7c1f03b9bd7c833d748e330c |
