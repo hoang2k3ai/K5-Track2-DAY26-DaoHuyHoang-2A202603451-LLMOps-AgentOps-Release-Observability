@@ -63,8 +63,65 @@ def decide_and_record(*, release_id: str, gate_result: dict, candidate, baseline
        stage = "production"; override = dict override (nếu có) hoặc None;
        production_version_after = version đang giữ nhãn production SAU khi xử lý xong.
     """
-    # TODO CP4: hoàn thành hàm này.
-    raise NotImplementedError("TODO CP4: decide_and_record")
+    # 0) Override phải hợp lệ TRƯỚC khi có bất kỳ tác động nào: tên nằm trong policy,
+    #    reason và ticket đều là chuỗi không rỗng. Không hợp lệ -> ValueError, không ghi audit, không promote.
+    if override is not None:
+        name = override.get("name")
+        reason = override.get("reason")
+        ticket = override.get("ticket")
+        if name not in (policy.get("allowed_overrides") or []):
+            raise ValueError(f"Override '{name}' không nằm trong allowed_overrides")
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError("Override cần reason không rỗng")
+        if not isinstance(ticket, str) or not ticket.strip():
+            raise ValueError("Override cần ticket không rỗng")
+
+    # 1) Luôn đăng ký candidate thành version bất biến (cùng digest -> trả lại version cũ).
+    entry = registry.register(candidate)
+    decision = gate_result["decision"]
+
+    # 2) Chọn hành động.
+    if decision == "PASS":
+        action = "promoted"
+    elif override is not None:
+        action = "override-promoted"
+    elif decision == "FAIL":
+        action = "blocked"
+    elif decision == "INCONCLUSIVE":
+        action = "paused"
+    else:
+        raise ValueError(f"Gate decision không hợp lệ: {decision!r}")
+
+    if action == "promoted":
+        registry.set_label(entry["version"], "production", reason=f"eval gate PASS ({release_id})")
+    elif action == "override-promoted":
+        registry.set_label(
+            entry["version"],
+            "production",
+            reason=f"override {override['name']}: {override['reason'].strip()} ({override['ticket'].strip()})",
+        )
+
+    # 3) Ghi đúng một dòng audit, append-only.
+    production_after = registry.by_label("production")
+    record = {
+        "release_id": release_id,
+        "timestamp": now(),
+        "actor": actor,
+        "stage": "production",
+        "decision": decision,
+        "action": action,
+        "candidate_version": entry["version"],
+        "candidate_digest": candidate.digest,
+        "baseline_version": baseline_entry["version"],
+        "baseline_digest": baseline_entry["digest"],
+        "policy_version": policy["policy_version"],
+        "dataset_version": dataset_version,
+        "evidence": evidence,
+        "override": override,
+        "production_version_after": production_after["version"],
+    }
+    append_audit(audit_path, record)
+    return record
 
 
 # ---------------------------------------------------------------------------
