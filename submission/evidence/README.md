@@ -7,6 +7,7 @@
 
 | File | Nội dung |
 |---|---|
+| `github-actions-eval-gate.png` | Ảnh GitHub Actions: run xanh PR #1 (v2) và run đỏ PR #2 (v3-hotfix) |
 | `cp1-langfuse.log` | CP1 gửi 4 trace thật lên Langfuse bằng OpenCode `glm-5.3-flash` |
 | `cp1-no-trace-opencode.log` | Lần chạy local trước đó (không trace) |
 | `langfuse_trace_ids.json` | Trace id + URL + version/tags của các trace trọng tâm |
@@ -46,8 +47,9 @@
 
 ## Còn thiếu
 
-1. **Ảnh chụp màn hình PR**: mở PR #1 (check xanh) và PR #2 (check đỏ) theo `PR_CHECKS.md`, chụp tab Checks
-   và lưu `submission/evidence/cp4-pr-green.png`, `cp5-pr-red.png`.
+1. **Ảnh chụp màn hình PR**: đã có `github-actions-eval-gate.png` (Actions run xanh/đỏ).
+   Cần thêm ảnh danh sách PR (`#1 ✓ 1/1`, `#2 ✗ 0/1`) hoặc ảnh tab Checks của từng PR:
+   `cp4-pr-green.png`, `cp5-pr-red.png`.
 2. Nộp link repo trên LMS.
 
 ## Lưu ý OpenCode
