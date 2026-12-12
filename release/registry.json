@@ -1,0 +1,65 @@
+{
+  "name": "logix-ops-triage",
+  "versions": [
+    {
+      "version": 1,
+      "digest": "sha256:417e8368e80dc27a",
+      "bundle_path": "release/bundles/v1.yaml",
+      "model": "logix-mini",
+      "commit_message": "v1 baseline production",
+      "created_at": "2026-12-12T08:02:54+00:00",
+      "langfuse_version": 1
+    },
+    {
+      "version": 2,
+      "digest": "sha256:b71bee6b074f2a13",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "Bổ sung luật priority/escalate và ví dụ để sửa điểm yếu escalate (60%) và priority (80%) của v1",
+      "created_at": "2026-12-12T08:03:31+00:00",
+      "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:50d0a7e459c96e1f",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Đồng bộ naming camelCase theo Order API v2",
+      "created_at": "2026-12-12T08:03:52+00:00",
+      "langfuse_version": 3
+    }
+  ],
+  "labels": {
+    "production": 2
+  },
+  "label_history": [
+    {
+      "label": "production",
+      "from": null,
+      "to": 1,
+      "at": "2026-12-12T08:02:55+00:00",
+      "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T08:03:39+00:00",
+      "reason": "eval gate PASS (rel-8965749947)"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T08:04:04+00:00",
+      "reason": "override emergency-promotion-v1: Sales yeu cau phat hanh khan cap trong toi nay; da xac nhan rollback nhanh ve v2 (INC-20261212-01)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T08:04:10+00:00",
+      "reason": "rollback: Hotfix doi tool schema order_id -> orderId gay tool error 100%; rollback ve ban on dinh v2 (INC-20261212-01)"
+    }
+  ]
+}

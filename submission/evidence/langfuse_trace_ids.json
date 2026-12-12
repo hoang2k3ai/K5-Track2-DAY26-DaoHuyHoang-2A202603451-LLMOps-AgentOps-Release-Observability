@@ -1,0 +1,153 @@
+{
+  "cp1-example1": {
+    "trace_id": "08fd7a7b7c1f03b9bd7c833d748e330c",
+    "url": "https://us.cloud.langfuse.com/project/cmxk455re042dad0g30uhngbm/traces/08fd7a7b7c1f03b9bd7c833d748e330c",
+    "description": "CP1 Example 1 - tool span",
+    "versions": [],
+    "names": [
+      "agent_run [hello_agent]",
+      "call_llm",
+      "invocation [hello_app]",
+      "opencode-generate",
+      "say_hello"
+    ],
+    "tags": [],
+    "observations": 7
+  },
+  "cp1-example2-named": {
+    "trace_id": "fa0f58e52503709bfdab7f8c4948de12",
+    "url": "https://us.cloud.langfuse.com/project/cmxk455re042dad0g30uhngbm/traces/fa0f58e52503709bfdab7f8c4948de12",
+    "description": "CP1 Example 2 - named/tags/metadata",
+    "versions": [],
+    "names": [
+      "agent_run [hello_agent]",
+      "call_llm",
+      "invocation [hello_app]",
+      "opencode-generate",
+      "say_hello"
+    ],
+    "tags": [
+      "cookbook",
+      "google-adk"
+    ],
+    "observations": 7
+  },
+  "cp1-example3-pipeline": {
+    "trace_id": "beb08f2ae87c143ab2111c6fa496c903",
+    "url": "https://us.cloud.langfuse.com/project/cmxk455re042dad0g30uhngbm/traces/beb08f2ae87c143ab2111c6fa496c903",
+    "description": "CP1 Example 3 - researcher/writer",
+    "versions": [],
+    "names": [
+      "agent_run [researcher]",
+      "agent_run [writer]",
+      "call_llm",
+      "invocation [hello_app]",
+      "invoke_workflow research_pipeline",
+      "opencode-generate"
+    ],
+    "tags": [
+      "google-adk",
+      "multi-agent"
+    ],
+    "observations": 8
+  },
+  "cp1-example4-score": {
+    "trace_id": "8a4fa07eb07405f1b77588140f02f965",
+    "url": "https://us.cloud.langfuse.com/project/cmxk455re042dad0g30uhngbm/traces/8a4fa07eb07405f1b77588140f02f965",
+    "description": "CP1 Example 4 - user-feedback score",
+    "versions": [],
+    "names": [
+      "adk-request",
+      "agent_run [hello_agent]",
+      "call_llm",
+      "invocation [hello_app]",
+      "opencode-generate",
+      "say_hello"
+    ],
+    "tags": [],
+    "observations": 8
+  },
+  "cp2-v1-T001": {
+    "trace_id": "8f5ef26c9c9b3d0de2a206da855dd1b3",
+    "url": "https://us.cloud.langfuse.com/project/cmxk455re042dad0g30uhngbm/traces/8f5ef26c9c9b3d0de2a206da855dd1b3",
+    "description": "CP2 v1 ticket T001 - escalate sai",
+    "versions": [
+      "v1-417e8368"
+    ],
+    "names": [
+      "lookup_order",
+      "triage"
+    ],
+    "tags": [],
+    "observations": 2
+  },
+  "cp2-v1-T006": {
+    "trace_id": "b40489e19b8db6c878a04d7a845ca05a",
+    "url": "https://us.cloud.langfuse.com/project/cmxk455re042dad0g30uhngbm/traces/b40489e19b8db6c878a04d7a845ca05a",
+    "description": "CP2 v1 ticket T006 - escalate sai",
+    "versions": [
+      "v1-417e8368"
+    ],
+    "names": [
+      "triage"
+    ],
+    "tags": [],
+    "observations": 1
+  },
+  "cp4-v2-T001": {
+    "trace_id": "b4fcc03bc5574e090483a18049208632",
+    "url": "https://us.cloud.langfuse.com/project/cmxk455re042dad0g30uhngbm/traces/b4fcc03bc5574e090483a18049208632",
+    "description": "CP4 v2 ticket T001 - escalate đúng",
+    "versions": [
+      "cand-b71bee6b"
+    ],
+    "names": [
+      "lookup_order",
+      "triage"
+    ],
+    "tags": [],
+    "observations": 2
+  },
+  "cp5-v3-T001": {
+    "trace_id": "ce50df88b835a1050eb0b8e0d7e9fa9d",
+    "url": "https://us.cloud.langfuse.com/project/cmxk455re042dad0g30uhngbm/traces/ce50df88b835a1050eb0b8e0d7e9fa9d",
+    "description": "CP5 v3 ticket T001 - tool error",
+    "versions": [
+      "cand-50d0a7e4"
+    ],
+    "names": [
+      "lookup_order",
+      "triage"
+    ],
+    "tags": [],
+    "observations": 2
+  },
+  "cp5-v3-T003": {
+    "trace_id": "1292249bb8aa552504e1d74ce20dda60",
+    "url": "https://us.cloud.langfuse.com/project/cmxk455re042dad0g30uhngbm/traces/1292249bb8aa552504e1d74ce20dda60",
+    "description": "CP5 v3 ticket T003 - tool error",
+    "versions": [
+      "cand-50d0a7e4"
+    ],
+    "names": [
+      "lookup_order",
+      "triage"
+    ],
+    "tags": [],
+    "observations": 2
+  },
+  "cp5-v3-eval-T001": {
+    "trace_id": "a2d0abf9720d0ff13b698d8f5b484aec",
+    "url": "https://us.cloud.langfuse.com/project/cmxk455re042dad0g30uhngbm/traces/a2d0abf9720d0ff13b698d8f5b484aec",
+    "description": "CP5 production v3 eval - regression",
+    "versions": [
+      "v3-50d0a7e4"
+    ],
+    "names": [
+      "lookup_order",
+      "triage"
+    ],
+    "tags": [],
+    "observations": 2
+  }
+}
